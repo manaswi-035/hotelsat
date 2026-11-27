@@ -1,10 +1,10 @@
-FROM eclipse-temurin:21-jdk AS build
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS build
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
-RUN apt-get update && apt-get install -y maven && mvn -B clean package -DskipTests
-FROM eclipse-temurin:21-jre
+RUN mvn -B clean package -DskipTests
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/juniper-house-1.0.0.jar app.jar
-EXPOSE 8080
+EXPOSE 9093
 ENTRYPOINT ["java","-jar","app.jar"]

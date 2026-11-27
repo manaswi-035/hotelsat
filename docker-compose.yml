@@ -2,6 +2,8 @@ services:
   juniper-house:
     build: .
     image: juniper-house:local
+    environment:
+      PORT: "9093"
     ports:
-      - "8080:8080"
+      - "9093:9093"
     restart: unless-stopped

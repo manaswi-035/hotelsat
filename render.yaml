@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: juniper-house
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "9093"

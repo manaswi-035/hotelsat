@@ -15,19 +15,28 @@ Screenshot-inspired hotel booking demo built with **Java 21, Spring Boot, Maven,
 Prerequisites: Java 21 and Maven.
 ```bash
 mvn clean package
-mvn spring-boot:run
+java -jar target/juniper-house-1.0.0.jar --server.port=9093
 ```
-Open http://localhost:8080
+Open http://localhost:9093
 
 ## Docker
 ```bash
 docker build -t juniper-house:latest .
-docker run --rm -p 8080:8080 juniper-house:latest
+docker run --rm -e PORT=9093 -p 9093:9093 juniper-house:latest
 ```
 Or:
 ```bash
 docker compose up --build
 ```
+
+## Render
+The root `render.yaml` configures a Docker web service in Singapore to listen on port 9093. The app reads Render's `PORT` environment variable and defaults to 9093 for local runs.
+
+1. In Render, choose **New → Blueprint** and connect this GitHub repository on the `main` branch.
+2. Select the repository's `render.yaml` and create the `juniper-house` service.
+3. After the deploy succeeds, open the public `onrender.com` URL shown in the Render dashboard. The public URL is not `localhost:9093`; Render forwards requests to the app's configured port.
+
+Render's free service filesystem is ephemeral, so demo bookings stored in the local H2 file may be lost when the service restarts or redeploys.
 
 ## Jenkins
 1. Install Jenkins, Docker, Kubernetes CLI (`kubectl`), Java 21 and Maven.
